@@ -33,7 +33,7 @@ export const requestExport = async (event) => {
     };
     const command = new SendMessageCommand(input);
 
-    const response = await sqs.send(command);
+    await sqs.send(command);
 
     return {
       statusCode: 202,
@@ -55,9 +55,4 @@ export const requestExport = async (event) => {
       body: JSON.stringify({ error: 'Could not queue export' }),
     };
   }
-
-  return {
-    statusCode: 400,
-    body: JSON.stringify({ error: 'Something went wrong' }),
-  };
 };
