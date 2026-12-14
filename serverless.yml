@@ -32,6 +32,7 @@ functions:
       - sqs:
           arn: !GetAtt ExportQueue.Arn
           batchSize: 1
+          maximumConcurrency: 2
 
 resources:
   Resources:
