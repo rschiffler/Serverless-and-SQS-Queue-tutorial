@@ -31,19 +31,28 @@ export const requestExport = async (event) => {
         jobData: { worksheetId },
       }),
     };
-    const sendMessageCommand = new SendMessageCommand();
+    const command = new SendMessageCommand(input);
 
-    const response = await client.send(command);
-    if (response) {
-      return {
-        statusCode: 202,
-        body: JSON.stringify({ worksheetId, status: 'queued' }),
-      };
-    }
-  } catch (error) {
+    const response = await sqs.send(command);
+
     return {
-      statusCode: 400,
-      body: JSON.stringify({ error: error.MessageBody }),
+      statusCode: 202,
+      body: JSON.stringify({ worksheetId, status: 'queued' }),
+    };
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        msg: 'Failed to queue export',
+        worksheetId,
+        errorName: error.name,
+        errorMessage: error.message,
+        awsRequestId: error.$metadata?.requestId,
+        stack: error.stack,
+      }),
+    );
+    return {
+      statusCode: 500,
+      body: JSON.stringify({ error: 'Could not queue export' }),
     };
   }
 
