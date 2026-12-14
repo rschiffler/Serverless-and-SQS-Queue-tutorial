@@ -26,13 +26,12 @@ functions:
       - http:
           path: exports
           method: post
-
-processExport:
-  handler: worker.processExport
-  events:
-    - sqs:
-      arn: !GetAtt ExportQueue.Arn
-      batchSize: 1
+  processExport:
+    handler: worker.processExport
+    events:
+      - sqs:
+          arn: !GetAtt ExportQueue.Arn
+          batchSize: 1
 
 resources:
   Resources:
