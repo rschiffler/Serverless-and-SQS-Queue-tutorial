@@ -18,5 +18,5 @@ export const processExport = async (event) => {
   };
 
   const command = new PutObjectCommand(input);
-  await client.send(command);
+  await s3.send(command);
 };
