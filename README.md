@@ -83,7 +83,17 @@ Run the function locally with the sample event in `event.json`:
 npx serverless invoke local --function requestExport --path event.json
 ```
 
-Deploy to the default `dev` stage:
+### Deploying
+
+Deploy only the `requestExport` function code. This is faster and skips CloudFormation, but it
+**will not** create or update the SQS queues, IAM role, or API Gateway routes:
+
+```bash
+npx serverless deploy function -f requestExport
+```
+
+Do a full deploy of all infrastructure to the default `dev` stage. Use this for the first deploy,
+or any time `serverless.yml` changes:
 
 ```bash
 npx serverless deploy
