@@ -8,12 +8,16 @@ provider:
   profile: learn
   environment:
     EXPORT_QUEUE_URL: !Ref ExportQueue
+    EXPORT_BUCKET: !Ref ExportBucket
   iam:
     role:
       statements:
         - Effect: Allow
           Action: sqs:SendMessage
           Resource: !GetAtt ExportQueue.Arn
+        - Effect: Allow
+          Action: s3:PutObject
+          Resource: !Sub '${ExportBucket.Arn}/*'
 
 functions:
   requestExport:
@@ -22,6 +26,13 @@ functions:
       - http:
           path: exports
           method: post
+
+processExport:
+  handler: worker.processExport
+  events:
+    - sqs:
+      arn: !GetAtt ExportQueue.Arn
+      batchSize: 1
 
 resources:
   Resources:
@@ -34,3 +45,5 @@ resources:
           maxReceiveCount: 3
     ExportDeadLetterQueue:
       Type: AWS::SQS::Queue
+    ExportBucket:
+      Type: AWS::S3::Bucket
