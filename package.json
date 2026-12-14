@@ -1,0 +1,19 @@
+{
+  "name": "worksheet-export",
+  "version": "1.0.0",
+  "description": "",
+  "main": "handler.mjs",
+  "type": "commonjs",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@aws-sdk/client-sqs": "^3.1189.0",
+    "prettier": "^3.10.2"
+  }
+}

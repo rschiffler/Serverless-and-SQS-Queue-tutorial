@@ -1,0 +1,5 @@
+{
+  "body": "{\"worksheetId\":\"abc\"}",
+  "requestContext": { "stage": "dev" },
+  "resource": "/exports"
+}

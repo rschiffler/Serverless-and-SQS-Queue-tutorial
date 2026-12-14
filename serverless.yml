@@ -1,0 +1,36 @@
+service: worksheet-export
+
+provider:
+  name: aws
+  runtime: nodejs24.x
+  region: ap-southeast-2
+  stage: ${opt:stage, 'dev'}
+  profile: learn
+  environment:
+    EXPORT_QUEUE_URL: !Ref ExportQueue
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action: sqs:SendMessage
+          Resource: !GetAtt ExportQueue.Arn
+
+functions:
+  requestExport:
+    handler: handler.requestExport
+    events:
+      - http:
+          path: exports
+          method: post
+
+resources:
+  Resources:
+    ExportQueue:
+      Type: AWS::SQS::Queue
+      Properties:
+        VisibilityTimeout: 60
+        RedrivePolicy:
+          deadLetterTargetArn: !GetAtt ExportDeadLetterQueue.Arn
+          maxReceiveCount: 3
+    ExportDeadLetterQueue:
+      Type: AWS::SQS::Queue
